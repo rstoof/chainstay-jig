@@ -7,7 +7,7 @@ A parametric, 3D-printable jig for cold-setting the chainstays of a lugged steel
 ## How it works
 
 - **Dies:** two printed dies (PPA-CF) clamp the stay and are split along the *final* (overbent) centreline. When the die faces touch, the bend is done, so the dies are their own hard stop.
-- **Bends:** an outward kink near the BB (centred 22 mm from the lug) and an inward kink after the dimple. The dimple on the drive side is filled flush with epoxy putty and held straight.
+- **Bends:** an outward kink near the BB (centred 22 mm from the lug) and an inward kink after the dimple. The dimple on the drive side is held straight by the closed die (no putty needed).
 - **Fingers:** interlocking fingers above and below the stay keep the dies aligned and support the stay top and bottom against buckling.
 - **Clamping:** eight M8×100 fully threaded bolts with big washers (DIN 9021 Ø24) straight on 18 mm thick PPA die backs. There are no steel bars. Two of the bolts sit in the BB-end corners, next to the outward bend.
 - **Fit:** the dies butt against the end of the chainstay lug and are trimmed to clear the BB, lugs, seat tube and the other stay, open or closed.
@@ -50,7 +50,7 @@ python make_viewer.py        # refresh the viewer
 2. Print the straight test-fit dies in PLA. They should close fully, butt against the lug, and the fingers should just touch the stay.
 3. Print the real dies in PPA-CF, on their flat backs with no supports.
 4. Put the dummy axle between the dropouts on an M10 rod. Without it the dropouts pulled in from 142 to 102 mm on the first bend.
-5. Bend: fill the dimple with putty, fit the bolts and washers, and tighten in a cross pattern until the dies bottom out. Start with the two corner bolts at the BB end.
+5. Bend: fit the bolts and washers, and tighten in a cross pattern until the dies bottom out. Start with the two corner bolts at the BB end.
 6. Open the dies and measure the dropout spacing. If it is narrow, close the dies on the dimpled stay again and spread the dropouts with the M10 rod (nuts inside the dropouts).
 
 ## Status
