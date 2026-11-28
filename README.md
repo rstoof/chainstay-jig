@@ -21,7 +21,7 @@ A parametric, 3D-printable jig for cold-setting the chainstays of a lugged steel
 | `build.py` | Builds everything and runs the checks: validity, overlaps, collisions, tire and chainring gaps. `--export` writes `out/`. |
 | `testfit.py` | Straight test-fit dies (no bend) to check the fit before printing the real ones. |
 | `gauges.py` | Split-ring section gauges that clip on the stay to check the measured sections. |
-| `spreader.py` | Twin-screw chainstay spreader: two identical jaws that hook on the stays 100–140 mm behind the lugs, with M8×100 bolts crossing above and below the stays. Re-sets the outward angle at the BB end if bend 1 springs back. A locator bar hangs on the bolts and butts against the BB shell between the lugs; a zip tie round the foot of the seat tube keeps it there. |
+| `dummy_axle.py` | Printed spacer that holds the dropouts apart on an M10 rod while bending (measured spacing + 2 mm). |
 | `make_3mf.py` | Orca Slicer project for the Qidi Q2: both dies on their backs, Siraya PPA-CF settings labelled as PAHT-CF, heated chamber and QIDI Box. Pass the Siraya Tech PPA-CF Q2 `.3mf`. |
 | `gcode3mf.py` | Wraps a CLI-sliced G-code into a `.gcode.3mf` with rendered preview images, so the Qidi screen shows a thumbnail like a print sent from Orca. |
 | `make_viewer.py` | Embeds the exported STLs and numbers into `viewer/index.html`. |
@@ -31,6 +31,7 @@ The print-ready output is in `out/`:
 - `die_inner_fitted.stl` and `die_outer_fitted.stl`: the real dies.
 - `testfit/`: the straight test-fit dies.
 - `gauges/`: the section gauges.
+- `dummy_axle.stl`: the dummy axle.
 - Raw dies, washers, bolts and the bike scene.
 
 ```sh
@@ -39,7 +40,7 @@ pip install -r requirements.txt
 python build.py --export     # dies + bike scene + checks
 python testfit.py            # straight test-fit dies
 python gauges.py             # section gauges
-python spreader.py           # stay spreader: jaws + locator, print set out/spreader_set.stl
+python dummy_axle.py         # dummy axle
 python make_viewer.py        # refresh the viewer
 ```
 
@@ -48,13 +49,14 @@ python make_viewer.py        # refresh the viewer
 1. Measure the stay, put the measurements in `SECTIONS` in `jig.py`, then print the gauges and check them on the bike.
 2. Print the straight test-fit dies in PLA. They should close fully, butt against the lug, and the fingers should just touch the stay.
 3. Print the real dies in PPA-CF, on their flat backs with no supports.
-4. Bend: fill the dimple with putty, fit the bolts and washers, and tighten in a cross pattern until the dies bottom out. Start with the two corner bolts at the BB end.
-5. Measure the springback and adjust `OVERBEND`. Try it on a scrap tube first.
+4. Put the dummy axle between the dropouts on an M10 rod. Without it the dropouts pulled in from 142 to 102 mm on the first bend.
+5. Bend: fill the dimple with putty, fit the bolts and washers, and tighten in a cross pattern until the dies bottom out. Start with the two corner bolts at the BB end.
+6. Open the dies and measure the dropout spacing. If it is narrow, close the dies on the dimpled stay again and spread the dropouts with the M10 rod (nuts inside the dropouts).
 
 ## Status
 
-- **Measured:** lug, stay sections (gauge-checked), dimple, rub point.
-- **Still generic:** chainstay length, BB drop, rear spacing.
-- **Guess:** the springback (`OVERBEND = 1.25`).
+- **Used:** the bends are in on the bike. Bend 1 (at the lug) sprang back almost completely, bend 2 held.
+- **Measured:** lug, stay sections (gauge-checked), dimple, rub point, rear spacing (142).
+- **Still generic:** chainstay length, BB drop. They only affect the tire numbers in the viewer.
 
 Cold-setting is at your own risk: steel frames only, and check dropout alignment and rear spacing afterwards.

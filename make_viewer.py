@@ -14,7 +14,7 @@ def blob(folder, names):
 
 def main():
     s = PAGE.read_text()
-    for id_, folder in (("parts-data", OUT), ("bike-data", OUT / "bike"), ("spreader-data", OUT / "spreader")):
+    for id_, folder in (("parts-data", OUT), ("bike-data", OUT / "bike")):
         m = re.search(r'(<script type="application/json" id="%s">)(.*?)(</script>)' % id_, s, re.S)
         names = list(json.loads(m.group(2)))
         s = s[:m.start(2)] + blob(folder, names) + s[m.end(2):]
@@ -25,12 +25,10 @@ def main():
     s = re.sub(r"const TIRE_GAP = .*?;", "const TIRE_GAP = " + json.dumps({k: v[:2] for k, v in T.items()}) + ";", s, count=1)
     f = lambda v: ("−%.1f" % -v) if v < 0 else "%.1f" % v
     ba = lambda d, k: f"{f(d[k][0])} → {f(d[k][1])}"
-    s = re.sub(r"(<td>Tire to stay, before → after: 28 / 32 / 35</td><td>).*?(</td>)",
-               lambda m: m.group(1) + " / ".join(ba(T, k) for k in ("28", "32", "35")) + m.group(2), s)
-    s = re.sub(r"(<td>Tire to stay, before → after: 40 / 45</td><td>).*?(</td>)",
-               lambda m: m.group(1) + " / ".join(ba(T, k) for k in ("40", "45")) + m.group(2), s)
-    s = re.sub(r"(<td>Ring to stay, before → after: 40T / 52T</td><td>).*?(</td>)",
-               lambda m: m.group(1) + " / ".join(ba(R, k) for k in ("40", "52")) + m.group(2), s)
+    tires = "<br>".join(f"{k}: {ba(T, k)}" for k in ("28", "32", "35", "40", "45"))
+    rings = "<br>".join(f"{k}T: {ba(R, k)}" for k in ("40", "52"))
+    s = re.sub(r"(<td>Tire to stay, before → after</td><td>).*?(</td>)", lambda m: m.group(1) + tires + m.group(2), s)
+    s = re.sub(r"(<td>Ring to stay, before → after</td><td>).*?(</td>)", lambda m: m.group(1) + rings + m.group(2), s)
     PAGE.write_text(s)
     print("written", PAGE, f"{PAGE.stat().st_size/1e6:.1f} MB")
 

@@ -16,7 +16,7 @@ import jig
 # ---------------- generic frame (measure!) ----------------
 CS_LEN = jig.DROPOUT_FROM_BB   # chainstay length, BB centre to axle along the stay
 BB_DROP = 70.0                 # axle height above BB centre
-OLD = 126.0                    # rear spacing (dropout inner faces)
+OLD = 142.0                    # rear spacing, dropout inner faces (measured)
 STAY_END_Y = OLD / 2 - 7       # stay centreline at the dropout
 BB_SHELL_W, BB_SHELL_OD, BB_SHELL_ID = 68.0, jig.BB_SHELL_OD, 34.8
 LUG_OD = 26.2                  # chainstay lug outer diameter (measured)
@@ -183,7 +183,9 @@ def build():
     for side in (1, -1):
         drops.append(Pos(axle.X - 5, side * (OLD / 2 + 2.5), axle.Z - 2) * Rot(0, 15, 0) * Box(50, 5, 28))
     parts["dropouts"] = Compound(drops)
-    parts["axle"] = Pos(axle.X, 0, axle.Z) * Rot(90, 0, 0) * Cylinder(5, OLD + 20)
+    parts["axle"] = Pos(axle.X, 0, axle.Z) * Rot(90, 0, 0) * Cylinder(5, OLD + 40)       # M10 rod
+    hexa = Rot(0, 0, 30) * RegularPolygon(11 / math.cos(math.pi / 6), 6, major_radius=True)
+    parts["dummy_axle"] = Pos(axle.X, OLD / 2, axle.Z) * Rot(90, 0, 0) * (extrude(hexa, OLD) - Cylinder(5.3, 3 * OLD))
     wheel = Pos(axle.X, 0, axle.Z) * Rot(90, 0, 0)
     parts["rim"] = wheel * (Cylinder(RIM_R, 19) - Cylinder(RIM_R - 14, 20))
     for tw in TIRE_SIZES:
